@@ -68,26 +68,32 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
   };
 
   return (
     <nav className='fixed top-0 left-0 w-full z-50'>
-      {/* Menú de Escritorio */}
       <div className='flex justify-between items-center sm:px-12 sm:py-6 px-4 py-3 text-white
                        bg-gradient-to-b from-gray-700/80 to-gray-700/0 backdrop-blur-sm'>
-        {/* Navbar Logo */}
         <div>
-          <Link to="/">
+          <Link to="/" onClick={closeMenu}>
             <img src={Logo} alt='Logo del sitio' className='w-[100px]' />
           </Link>
         </div>
 
-        {/* Menu and Social Networks */}
         <div className='flex items-center flex-grow justify-end'>
 
-          {/* Hamburger button */}
-          <button className='md:hidden text-white transition hover:text-purple-400' onClick={toggleMenu}>
+          <button
+            type="button"
+            aria-label="Abrir o cerrar menú"
+            aria-expanded={isMenuOpen}
+            className='md:hidden text-white transition hover:text-purple-400'
+            onClick={toggleMenu}
+          >
             <svg
               className='w-6 h-6'
               fill='none'
@@ -113,13 +119,12 @@ const Navbar = () => {
             </svg>
           </button>
 
-          {/* Desktop navigation */}
           <div className='hidden md:flex flex-grow justify-center'>
             <ul className='list-none flex gap-6 sm:gap-12'>
               {navbarLinks.map((link) => (
                 <li key={link.id}>
                   <Link
-                    className={`block px-2 font-medium tracking-wide no-underline text-white transition hover:scale-110 transform inline-block duration-300 ${link.hoverColor}`}
+                    className={`inline-block px-2 font-medium tracking-wide no-underline text-white transition hover:scale-110 transform duration-300 ${link.hoverColor}`}
                     to={link.link}
                   >
                     {link.title}
@@ -129,20 +134,24 @@ const Navbar = () => {
             </ul>
           </div>
 
-          {/* Botón de Reservar Cita para Calendario (AHORA OCULTO) */}
           <Link
-            to="/reservar-cita"
-            className="hidden md:hidden ml-12 px-6 py-2 bg-purple-600 text-white font-medium rounded-full shadow-lg transition hover:bg-purple-700 transform hover:scale-105"
+            to="/contacto"
+            className="hidden md:inline-block ml-6 px-5 py-2 bg-purple-600 text-white text-sm font-medium rounded-full shadow-lg transition hover:bg-purple-700 transform hover:scale-105 whitespace-nowrap"
           >
             Reservar Cita
           </Link>
 
-          {/* Social Media Icons */}
-          <div className='hidden md:flex ml-4'>
-            <ul className='list-none flex gap-3 sm:gap-6'>
+          <div className='hidden md:flex ml-6'>
+            <ul className='list-none flex gap-3 sm:gap-5'>
               {navbarNetworks.map((link) => (
                 <li key={link.id}>
-                  <a href={link.link} target="_blank" rel="noopener noreferrer" className={`block text-2xl no-underline transition transform hover:scale-125 duration-300 ${link.defaultColor} ${link.hoverColor}`}>
+                  <a
+                    href={link.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.title}
+                    className={`block text-2xl no-underline transition transform hover:scale-125 duration-300 ${link.defaultColor} ${link.hoverColor}`}
+                  >
                     <i className={link.icon}></i>
                   </a>
                 </li>
@@ -152,26 +161,24 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Menú Móvil sin transparencia (mantiene el fondo sólido) */}
-      <div className={`md:hidden ${isMenuOpen ? 'block' : 'hidden'} flex-col items-center absolute top-20 w-full z-10 shadow-lg bg-gray-700 text-white`}>
-        <ul className='list-none flex flex-col items-center py-4'>
+      <div className={`md:hidden ${isMenuOpen ? 'block' : 'hidden'} flex-col items-center top-20 w-full z-10 shadow-lg bg-gray-700 text-white`}>
+        <ul className='list-none flex flex-col items-center py-4 gap-1'>
           {navbarLinks.map((link) => (
             <li key={link.id} className='w-full text-center'>
               <Link
                 className={`block py-2 font-medium tracking-wide text-white transition no-underline ${link.hoverColor}`}
                 to={link.link}
-                onClick={toggleMenu}
+                onClick={closeMenu}
               >
                 {link.title}
               </Link>
             </li>
           ))}
-          {/* Botón de Reservar Cita en el menú móvil (AHORA OCULTO) */}
-          <li className="w-full text-center mt-4 hidden">
+          <li className="w-full text-center mt-3 px-6">
             <Link
-              to="/reservar-cita"
-              className="block py-2 px-6 font-medium text-white bg-purple-600 rounded-full transition hover:bg-purple-700"
-              onClick={toggleMenu}
+              to="/contacto"
+              className="block py-2.5 px-6 font-medium text-white bg-purple-600 rounded-full transition hover:bg-purple-700"
+              onClick={closeMenu}
             >
               Reservar Cita
             </Link>
@@ -182,19 +189,21 @@ const Navbar = () => {
 
         <ul className='list-none flex justify-center gap-6 py-4'>
           {navbarNetworks.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={link.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block text-2xl no-underline transition transform hover:scale-125 duration-300 ${link.defaultColor} ${link.hoverColor}`}
-                  onClick={toggleMenu}>
-                  <i className={link.icon}></i>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <li key={link.id}>
+              <a
+                href={link.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.title}
+                className={`block text-2xl no-underline transition transform hover:scale-125 duration-300 ${link.defaultColor} ${link.hoverColor}`}
+                onClick={closeMenu}
+              >
+                <i className={link.icon}></i>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 };
